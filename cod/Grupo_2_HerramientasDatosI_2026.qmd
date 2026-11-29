@@ -7,7 +7,7 @@ author:
   - "Herrera Mora, Elián C4G042"
   - "Porte Castro, Kashana C4I523"
   - "Víquez Téllez, Daniel C08558"
-date: 07-11-2026
+date: 2026-11-29
 lang: es
 number-sections: true
 format:
@@ -163,7 +163,7 @@ Además, el país está expuesto a una variabilidad climática interanual marcad
 
 Este informe analiza, para 2001–2024, la evolución de las emisiones de GEI y de la temperatura promedio nacional, y la relación entre la precipitación y la pérdida de cobertura arbórea, mediante estadística descriptiva y visualización de datos. El análisis es exploratorio: una asociación estadística no se interpreta como causalidad.
 
-Los datos provienen de la base EDGAR (Crippa et al., 2025), que reporta emisiones anuales por sector y sustancia en Mt CO~2~e y no incluye el sector de uso del suelo; de series de temperatura e "Indicadores de precipitación a nivel subnacional" de Programa Mundial de Alimentos \[PMA\]; y de Global Forest Watch (Hansen et al., 2013; Sims et al., 2025), que reporta hectáreas perdidas por año y causa. Como contraste se usan las estadísticas oficiales de incendios del SINAC (2022), disponibles hasta 2021.
+Los datos provienen de la base EDGAR (Crippa et al., 2025), que reporta emisiones anuales por sector y sustancia en Mt CO~2~e y no incluye el sector de uso del suelo; de series de temperatura e "Indicadores de precipitación a nivel subnacional" de Programa Mundial de Alimentos \[PMA\] (World Food Programme [WFP], s. f.); y de Global Nature Watch (Global Nature Watch, s.f.), que reporta hectáreas perdidas por año y causa. Como contraste se usan las estadísticas oficiales de incendios del SINAC (2022), disponibles hasta 2021.
 
 # Objetivo general
 
@@ -171,17 +171,24 @@ Analizar la evolución y la correlación entre las emisiones de gases de efecto 
 
 # Metodología
 
+## Hipótesis
+1. Según el IPCC (2021), el calentamiento global está relacionado con la acumulación de gases de efecto invernadero en la atmósfera. A partir de este planteamiento, se propone la hipótesis de que los años con mayores emisiones de gases de efecto invernadero en Costa Rica presentarían temperaturas promedio nacionales más elevadas, por lo que se esperaría una asociación positiva entre ambas variables.
+
+2. En el Informe anual de Estadísticas SEMEC 2021 del SINAC, se meciona que precipitaciones atípicas pueden contribuir a reducir la incidencia de incendios forestales, mientras que 
+las bajas precipitaciones pueden generar condiciones más secas en la vegetación y aumentar el riesgo de incendios (SINAC, 2021). A partir de esto, se establece la hipótesis de que los años con menor precipitación (años secos) presentarían una mayor pérdida de cobertura arbórea por incendios forestales, mientras que los años con mayor precipitación (años húmedos) presentarían una menor pérdida por esta causa. 
+
+
 ## Datos
 
-Se usaron cuatro fuentes para el periodo 2001–2024: (1) la base EDGAR (Crippa et al., 2025), con emisiones anuales de CO~2~, CH~4~, N~2~O y gases fluorados por sector, en Mt CO~2~e; (2) registros mensuales de temperatura de Costa Rica, en °C \[CRU TS v4.09 Data Variables: TMP\]; (3) Indicadores de precipitación a nivel subnacional de Programa Mundial de Alimentos \[PMA\]: la precipitación anual total, el valor esperado de referencia y los máximos y mínimos anuales, en mm; y (4) la pérdida de cobertura arbórea de Global Forest Watch, en hectáreas por año y causa dominante (Hansen et al., 2013; Sims et al., 2025). Para contrastar los incendios se usó el área afectada dentro de áreas silvestres protegidas (ASP) publicada por el SINAC (2022), disponible solo para 2011–2021.
+Se usaron cuatro fuentes para el periodo 2001–2024: (1) la base EDGAR (Crippa et al., 2025), con emisiones anuales de CO~2~, CH~4~, N~2~O y gases fluorados por sector, en Mt CO~2~e; (2) registros mensuales de temperatura de Costa Rica, en °C \[CRU TS v4.09 Data Variables: TMP\]; (3) Indicadores de precipitación a nivel subnacional de Programa Mundial de Alimentos \[PMA\] (WFP, s. f.): la precipitación anual total, el valor esperado de referencia y los máximos y mínimos anuales, en mm; y (4) la pérdida de cobertura arbórea de Global Nature Watch, en hectáreas por año y causa dominante (Global Nature Watch, s.f). Para contrastar los incendios se usó el área afectada dentro de áreas silvestres protegidas (ASP) publicada por el SINAC (2022), disponible solo para 2011–2021.
 
 ## Limpieza y preparación
 
 **GEI y temperatura.** Se filtró EDGAR para Costa Rica, se reorganizaron las columnas de años con `pivot_longer` y se sumaron los sectores por año y sustancia para obtener los totales anuales. Se encontraron 4 valores faltantes, todos en el CO~2~ del sector de explotación de combustibles (2020, 2022, 2023 y 2024), que no se imputaron. Por ello, el total de esos años queda incompleto y la correlación con la temperatura se calculó con los 20 años completos. Para describir la composición (@tbl-gei) esas celdas se trataron como cero, porque el sector aportó menos de 0,01 Mt en los años cercanos con dato (2019 y 2021), y se verificó la correlación con los 24 años. Los registros mensuales de temperatura se promediaron por año y se unieron a las emisiones con `inner_join()` por año.
 
-**Precipitación.** Se pasaron los datos de la base cri-rainfall-subnat-full.csv a otro excele en limpio, debido a la magnitud de los datos.Se trabajó con los 24 años de 2001 a 2024. La anomalía porcentual se calculó como (precipitación observada / precipitación esperada − 1) × 100, de modo que 0 % indica un año igual al valor esperado, los valores negativos indican déficit (condiciones secas) y los positivos, superávit (condiciones húmedas). Se calcularon el primer (Q1) y el tercer cuartil (Q3) de la anomalía de toda la serie: son años húmedos los que superan Q3 (6 años), secos los que quedan por debajo de Q1 (6 años) y normales los intermedios (12 años). Para describir los extremos se calculó, por categoría, el promedio de la precipitación total, de la anomalía y de los máximos y mínimos anuales, además del pico máximo y el piso mínimo. El máximo y mínimo anual corresponden a la precipitación del mes más lluvioso y del mes más seco registrados en cada año.
+**Precipitación.** Se pasaron los datos de la base cri-rainfall-subnat-full.csv a otro excel en limpio, debido a la magnitud de los datos.Se trabajó con los 24 años de 2001 a 2024. La anomalía porcentual se calculó como (precipitación observada / precipitación esperada − 1) × 100, de modo que 0 % indica un año igual al valor esperado, los valores negativos indican déficit (condiciones secas) y los positivos, superávit (condiciones húmedas). Se calcularon el primer (Q1) y el tercer cuartil (Q3) de la anomalía de toda la serie: son años húmedos los que superan Q3 (6 años), secos los que quedan por debajo de Q1 (6 años) y normales los intermedios (12 años). Para describir los extremos se calculó, por categoría, el promedio de la precipitación total, de la anomalía y de los máximos y mínimos anuales, además del pico máximo y el piso mínimo. El máximo y mínimo anual corresponden a la precipitación del mes más lluvioso y del mes más seco registrados en cada año.
 
-**Pérdida de cobertura arbórea.** Para analizar la pérdida de cobertura arbórea se utilizó la base de datos de Global Nature Watch, específicamente la sección de cambio forestal (Forest Change). Se seleccionaron los factores de incendios forestales (Wildfire), y perturbaciones naturales (Other natural disturbances). Posteriormente, se delimitó el periodo de 2021 a 2024, para mantener un rango temporal con los demás datos de investigación. Se utilizó la información sobre la superficie afectada, expresada en hectáreas, de cada uno de los factores asociados a la pérdida de cobertura, para analizar el comportamiento anual, con el fin de encontrar posibles coincidencias temporales entre las variaciones de las precipitaciones y la pérdida de cobertura arbórea en Costa Rica.
+**Pérdida de cobertura arbórea.** Para analizar la pérdida de cobertura arbórea se utilizó la base de datos de Global Nature Watch, específicamente la sección de cambio forestal (Forest Change). Se seleccionaron los factores de incendios forestales (Wildfire), y perturbaciones naturales (Other natural disturbances). Posteriormente, se delimitó el periodo de 2001 a 2024, para mantener un rango temporal con los demás datos de investigación. Se utilizó la información sobre la superficie afectada, expresada en hectáreas, de cada uno de los factores asociados a la pérdida de cobertura, para analizar el comportamiento anual, con el fin de encontrar posibles coincidencias temporales entre las variaciones de las precipitaciones y la pérdida de cobertura arbórea en Costa Rica.
 
 ## Técnicas y herramientas de análisis
 
@@ -249,6 +256,7 @@ ggplot(gei_anual, aes(x = anio, y = emisiones_totales)) +
       "GWP_100_AR5_N2O" = "Óxido nitroso", "GWP_100_AR5_F-gases" = "Gases fluorados"
     ))
   ) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
   labs(x = "Año", y = "Emisiones (Mt CO2e/año)") +
   theme_minimal()
 ```
@@ -264,13 +272,13 @@ Dos años se separan de la tendencia: 2007 (+8,7 % respecto de 2006) y 2020 (−
 
 knitr::kable(
   tabla_resumen_temp,
-  digits = 3,
+  digits = 1,
   col.names = c("Promedio (°C)", "Desviación estándar (°C)", "Mínimo (°C)", "Máximo (°C)"),
   align = "cccc"
 )
 ```
 
-La temperatura promedio nacional fue de 25,589 °C, con una desviación estándar de 0,204 °C, un mínimo de 25,225 °C en 2018 y un máximo de 26,1 °C en 2023 (@tbl-temp y @fig-temp). La diferencia entre los extremos es de 0,875 °C y no hay un crecimiento constante: la serie fluctúa entre años, y destaca el aumento entre 2022 y 2023.
+La temperatura promedio nacional fue de 25,6 °C, con una desviación estándar de 0,2 °C, un mínimo de 25,2 °C en 2018 y un máximo de 26,1 °C en 2023 (@tbl-temp y @fig-temp). La diferencia entre los extremos es de 0,9 °C y no hay un crecimiento constante: la serie fluctúa entre años, y destaca el aumento entre 2022 y 2023.
 
 ```{r}
 #| label: fig-temp
@@ -320,7 +328,7 @@ Con los umbrales Q1 = `r format(round(q1.anomalia, 1), decimal.mark = ",")` % y 
 
 ```{r}
 #| label: fig-prec
-#| fig-cap: "Anomalía porcentual de la precipitación anual y categoría de cada año, Costa Rica, 2001–2024. Las líneas punteadas son Q1 y Q3. Fuente: elaboración propia con datos de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA)."
+#| fig-cap: "Anomalía porcentual de la precipitación anual y categoría de cada año, Costa Rica, 2001–2024. Las líneas punteadas son Q1 y Q3. Fuente: elaboración propia con datos de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA) (WFP, s. f.)."
 #| fig-width: 6.5
 #| fig-height: 2.5
 #| out-width: "82%"
@@ -335,7 +343,7 @@ ggplot(prec, aes(x = anio, y = anomalia.pct, fill = categoria.anio)) +
 
 ```{r}
 #| label: tbl-prec
-#| tbl-cap: "Precipitación y extremos anuales según la categoría del año, Costa Rica, 2001–2024 (mm, salvo la anomalía). Prec. y Anom. son promedios; Máx. y Mín. son los promedios de los máximos y mínimos anuales; Pico y Piso son los valores absolutos extremos. Fuente: elaboración propia con datos de precipitación Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA)."
+#| tbl-cap: "Precipitación y extremos anuales según la categoría del año, Costa Rica, 2001–2024 (mm, salvo la anomalía). Prec. y Anom. son promedios; Máx. y Mín. son los promedios de los máximos y mínimos anuales; Pico y Piso son los valores absolutos extremos. Fuente: elaboración propia con datos de precipitación Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA) (WFP, s. f.)."
 
 resumen.categorias %>%
   mutate(categoria.anio = recode(categoria.anio, !!!etiq.cat)) %>%
@@ -353,7 +361,7 @@ Los años secos tienen una anomalía media de −11,5 % y los húmedos de +11,2 
 
 ```{r}
 #| label: tbl-perdida
-#| tbl-cap: "Pérdida de cobertura arbórea por causa dominante, Costa Rica, 2001–2024. Fuente: elaboración propia con datos de Global Forest Watch (Hansen et al., 2013; Sims et al., 2025)."
+#| tbl-cap: "Pérdida de cobertura arbórea por causa dominante, Costa Rica, 2001–2024. Fuente: elaboración propia con datos de Global Nature Watch (Global Nature Watch, s. f.)."
 
 perdida.causa %>%
   select(Causa = driver, `Pérdida total (ha)` = ha, `Porcentaje (%)` = pct) %>%
@@ -366,7 +374,7 @@ Entre 2001 y 2024 se perdieron 285 522 ha de cobertura arbórea, y 90,4 % se atr
 
 ```{r}
 #| label: fig-fuego
-#| fig-cap: "Pérdida de cobertura arbórea por incendios y otras perturbaciones naturales, según la categoría de precipitación del año, Costa Rica, 2001–2024. Fuente: elaboración propia con datos de Global Forest Watch (Sims et al., 2025) y de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA)."
+#| fig-cap: "Pérdida de cobertura arbórea por incendios y otras perturbaciones naturales, según la categoría de precipitación del año, Costa Rica, 2001–2024. Fuente: elaboración propia con datos de Global Nature Watch (Global Nature Watch, s. f.) y de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA) (WFP, s. f.)."
 #| fig-width: 6.5
 #| fig-height: 2.5
 #| out-width: "82%"
@@ -378,6 +386,7 @@ datos.clima %>%
   geom_line(color = "grey60") +
   geom_point(aes(color = categoria.anio), size = 2.4) +
   scale_color_manual(values = colores, labels = etiq.cat) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
   facet_wrap(~ causa, ncol = 1, scales = "free_y") +
   labs(x = "Año", y = "Pérdida (ha)", color = "Categoría") +
   theme_minimal()
@@ -385,7 +394,7 @@ datos.clima %>%
 
 ```{r}
 #| label: tbl-fuego
-#| tbl-cap: "Pérdida por incendios y otras perturbaciones naturales según la categoría de precipitación del año (ha). Inc. = incendios; Pert. = otras perturbaciones naturales. Fuente: elaboración propia con datos de Global Forest Watch (Sims et al., 2025) y de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA)."
+#| tbl-cap: "Pérdida por incendios y otras perturbaciones naturales según la categoría de precipitación del año (ha). Inc. = incendios; Pert. = otras perturbaciones naturales. Fuente: elaboración propia con datos de Global Nature Watch (Global Nature Watch, s. f.) y de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA) (WFP, s. f.)."
 
 datos.clima %>%
   group_by(`Categoría` = recode(categoria.anio, !!!etiq.cat)) %>%
@@ -404,15 +413,15 @@ Con el máximo anual de precipitación aparece otra relación: τ = 0,35 (p = 0,
 
 ## Discusión: por qué no se cumplió la hipótesis
 
-La hipótesis planteaba más incendios en los años secos y menos en los húmedos. Los resultados no la respaldan, pero eso no significa que el análisis esté mal: es un resultado, y hay razones para entenderlo.
+La hipótesis planteaba que se presentarían más incendios en los años secos y menos en los húmedos. Los resultados obtenidos no la respaldan, pero eso no significa que el análisis esté mal: es un resultado, y hay razones para entenderlo.
 
 **Un solo año domina.** El pico de 2017 cayó en un año húmedo (+7,2 %), aunque no el más lluvioso: fue el quinto, y el primero fue 2024, con 128 ha de incendios. Ese año también se disparó la pérdida por perturbaciones naturales, lo que sugiere un evento común y no un efecto de la lluvia sobre el fuego. Una explicación posible, que debe verificarse, es el temporal de ese año, que pudo confundirse con incendios en la clasificación por celdas de 1 km (Sims et al., 2025).
 
-**La variable no mide lo que la hipótesis plantea.** El área quemada del SINAC dentro de ASP tuvo su máximo en 2016 (6 260 ha) y uno de sus valores más bajos en 2017 (1 171 ha), lo contrario del pico de Global Forest Watch, y ambas series casi no se parecen (τ = −0,02; n = 11). Además, el SINAC estima un promedio nacional de 30 079 ha quemadas por año entre 1998 y 2021, frente a 147 ha por año en Global Forest Watch, porque el fuego afecta 16 tipos de vegetación y los bosques son los menos afectados (SINAC, 2022). Global Forest Watch solo captura la fracción con pérdida de dosel.
+**La variable no mide lo que la hipótesis plantea.** El área quemada del SINAC dentro de ASP tuvo su máximo en 2016 (6 260 ha) y uno de sus valores más bajos en 2017 (1 171 ha), lo contrario del pico de Global Nature Watch, y ambas series casi no se parecen (τ = −0,02; n = 11). Además, el SINAC estima un promedio nacional de 30 079 ha quemadas por año entre 1998 y 2021, frente a 147 ha por año en Global Nature Watch, porque el fuego afecta 16 tipos de vegetación y los bosques son los menos afectados (SINAC, 2022). Global Nature Watch solo captura la fracción con pérdida de dosel.
 
 ```{r}
 #| label: fig-sinac
-#| fig-cap: "Área afectada por incendios en áreas silvestres protegidas y anomalía de precipitación, Costa Rica, 2011–2021. Fuente: elaboración propia con datos del SINAC (2022) y de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA)."
+#| fig-cap: "Área afectada por incendios en áreas silvestres protegidas y anomalía de precipitación, Costa Rica, 2011–2021. Fuente: elaboración propia con datos del SINAC (2022) y de precipitación de Indicadores de precipitación a nivel subnacional del Programa Mundial de Alimentos (PMA) (WFP, s. f.)."
 #| fig-width: 6.5
 #| fig-height: 2.5
 #| out-width: "82%"
@@ -422,24 +431,25 @@ ggplot(validacion, aes(x = anomalia.pct, y = area.asp, label = anio)) +
   geom_point(aes(color = categoria.anio), size = 3) +
   geom_text(vjust = -0.9, size = 3, check_overlap = TRUE) +
   scale_color_manual(values = colores, labels = etiq.cat) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
   labs(x = "Anomalía de precipitación anual (%)", y = "Área afectada en ASP (ha)", color = "Categoría") +
   theme_minimal()
 ```
 
 **Con los datos oficiales aparece el sentido esperado.** Entre la anomalía y el área quemada del SINAC la correlación es negativa (τ = −0,42; p = 0,09; n = 11): más área quemada en años más secos (@fig-sinac). No es significativa al 5 %, pero con 11 años es poco lo que se puede detectar. El propio SINAC atribuye el mínimo de 2021 a lluvias atípicas de fines de marzo y abril (SINAC, 2022): el efecto es estacional y un total anual no lo recoge. Además, el 100 % de los incendios atendidos en 2021 fueron de origen humano y el 99 % del área afectada estuvo en el Pacífico, así que un promedio nacional mezcla regiones con regímenes muy distintos.
 
-En conjunto, con la precipitación anual nacional y con la pérdida arbórea de Global Forest Watch no se detecta la relación esperada, y eso no equivale a que la hipótesis sea falsa. Ponerla a prueba requeriría precipitación mensual de la época seca, datos por región y el área quemada oficial del SINAC.
+En conjunto, con la precipitación anual nacional y con la pérdida arbórea de Global Nature Watch no se detecta la relación esperada, y eso no equivale a que la hipótesis sea falsa. Ponerla a prueba requeriría precipitación mensual de la época seca, datos por región y el área quemada oficial del SINAC.
 
 ## Limitaciones
 
 Las series tienen 24 observaciones anuales y un solo año puede cambiar un resultado. La causa de la pérdida arbórea proviene de una clasificación por celdas de 1 km y no de una observación anual de cada evento. La validación con el SINAC cubre solo 2011–2021 y las ASP. El valor esperado de precipitación de 2008 (3 337 mm) difiere del de la mayoría de los años (3 008 mm); con la referencia común, 2008 habría sido un año húmedo (+17,5 %) y no normal. Las series de emisiones y de temperatura comparten tendencias que pueden afectar la correlación. Por último, todas las asociaciones son exploratorias y no permiten inferir causalidad.
 
-## Conclusiones
+# Conclusiones
 
 1.  Las emisiones de GEI aumentaron 53 % entre 2001 y 2024; el transporte y la agricultura explican el 72 % del total, y 2007 y 2020 son los años atípicos.
 2.  No se encontró asociación entre las emisiones totales y la temperatura promedio nacional (Pearson = −0,0946; Kendall = 0,0106), lo que es esperable por la diferencia de escala entre emisiones nacionales y calentamiento global; conclusión que se mantiene al evaluar los 24 años completos.
 3.  La pérdida de cobertura arbórea es explicada en 90 % por la agricultura permanente y no se relaciona con la precipitación anual (τ = 0,05); los incendios y las perturbaciones naturales suman solo 3,3 %.
-4.  La hipótesis de más incendios en años secos no se cumplió con Global Forest Watch, debido sobre todo a 2017 y a que esta fuente mide una fracción mínima del fuego. Con los datos del SINAC aparece el sentido esperado (τ = −0,42), aunque sin significancia estadística.
+4.  La hipótesis de más incendios en años secos no se cumplió con Global Nature Watch, debido sobre todo a 2017 y a que esta fuente mide una fracción mínima del fuego. Con los datos del SINAC aparece el sentido esperado (τ = −0,42), aunque sin significancia estadística.
 5.  Se recomienda usar precipitación mensual y regional, el área quemada oficial del SINAC y un análisis específico de eventos extremos como el de 2017.
 
 {{< pagebreak >}}
@@ -454,7 +464,7 @@ Global Nature Watch. (s.f). *Costa Rica: Deforestation rates & statistics.* http
 
 Gobierno de Costa Rica. (2019). *Plan Nacional de Descarbonización 2018–2050*. https://cambioclimatico.minae.go.cr/wp-content/uploads/2019/11/PLAN-NACIONAL-DESCARBONIZACION.pdf
 
-Hansen, M. C., Potapov, P. V., Moore, R., Hancher, M., Turubanova, S. A., Tyukavina, A., Thau, D., Stehman, S. V., Goetz, S. J., Loveland, T. R., Kommareddy, A., Egorov, A., Chini, L., Justice, C. O., & Townshend, J. R. G. (2013). \*High-resolution global maps of 21st-century forest cover change. \*\*Science, 342\*(6160), 850–853. https://doi.org/10.1126/science.1244693
+Hansen, M. C., Potapov, P. V., Moore, R., Hancher, M., Turubanova, S. A., Tyukavina, A., Thau, D., Stehman, S. V., Goetz, S. J., Loveland, T. R., Kommareddy, A., Egorov, A., Chini, L., Justice, C. O., & Townshend, J. R. G. (2013). *High-resolution global maps of 21st-century forest cover change. Science, 342 (6160), 850–853*. https://doi.org/10.1126/science.1244693
 
 Harris, I., Osborn, T. J., Jones, P., & Lister, D. (2020). *Version 4 of the CRU TS monthly high-resolution gridded multivariate climate dataset*. Scientific Data, 7(1), 109. https://doi.org/10.1038/s41597-020-0453-3
 
@@ -471,6 +481,8 @@ Sims, M., Stanimirova, R., Richter, J., Harris, N., Tyukavina, A., Potapov, P., 
 Sistema Nacional de Áreas de Conservación. (2022). *Informe anual estadísticas SEMEC 2021: SINAC en números* (B. Pavlotzky, Comp.). Ministerio de Ambiente y Energía. http://www.sinac.go.cr/
 
 Unidad de Investigación Climática \[CRU\] de la Universidad de East Anglia y Harris, I. C. (2025). *Conjunto de datos climáticos de alta resolución CRU TS v4.09* (1901–2024): Variable TMP (temperatura media diaria) \[Conjunto de datos\]. University of East Anglia Climatic Research Unit. https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/cruts.2503051245.v4.09/tmp/
+
+World Food Programme (WFP). (s. f.). *Costa Rica: Rainfall Indicators at Subnational Level [Conjunto de datos]. Humanitarian Data Exchange (HDX).* https://data.humdata.org/dataset/78c8e9e1-8faa-4baf-b4b1-453090915c22/resource/351431b4-61b7-4e66-a635-efe6a0c9dc4a/download/cri-rainfall-subnat-full.csv
 
 {{< pagebreak >}}
 
@@ -492,6 +504,10 @@ tabla_resumen_gei %>%
     "GWP_100_AR5_N2O" = "Óxido nitroso", "GWP_100_AR5_F-gases" = "Gases fluorados"
   )) %>%
   rename(Gas = Substance) %>%
+  rename(Promedio = promedio) %>%
+  rename(Mínimo = mínimo) %>%
+  rename(Máximo = máximo) %>%
+  rename(Faltantes = faltantes) %>%
   knitr::kable(digits = 3)
 ```
 
@@ -501,7 +517,7 @@ De manera complementaria a las figuras del cuerpo principal, las figuras @fig-an
 
 ```{r}
 #| label: fig-anexo-lineas
-#| fig-cap: "Tendencia anual de la pérdida de cobertura arbórea por incendios y otras perturbaciones naturales en Costa Rica (2001–2024). Fuente: elaboración propia con datos de Global Forest Watch."
+#| fig-cap: "Tendencia anual de la pérdida de cobertura arbórea por incendios y otras perturbaciones naturales en Costa Rica (2001–2024). Fuente: elaboración propia con datos de Global Nature Watch (Global Nature Watch, s. f.)."
 
 cri %>%
   filter(driver %in% c("Other natural disturbances", "Wildfire")) %>%
@@ -510,13 +526,19 @@ cri %>%
   geom_line(linewidth = 1) +
   geom_point(size = 2) +
   scale_x_continuous(breaks = seq(2001, 2024, 2)) +
+  scale_color_discrete(labels = function(x) str_wrap(x, width = 20))  +
   labs(x = "Año", y = "Hectáreas perdidas", color = "Causa") +
-  theme_minimal()
+  theme_minimal() +
+  theme(legend.position = "right", 
+        legend.key.size = unit(0.8, "lines"),
+        legend.text = element_text(size = 8),
+        plot.margin = margin(5, 15, 5, 5)
+  )
 ```
 
 ```{r}
 #| label: fig-anexo-inc
-#| fig-cap: "Mediana de pérdida arbórea por incendios según categoría anual de precipitación (2001–2024). Fuente: elaboración propia con datos de Global Forest Watch y el PMA."
+#| fig-cap: "Mediana de pérdida arbórea por incendios según categoría anual de precipitación (2001–2024). Fuente: elaboración propia con datos de Global Nature Watch (Global Nature Watch, s. f.) y el PMA (WFP, s. f.)."
 
 datos.clima %>%
   group_by(categoria.anio) %>%
@@ -526,6 +548,7 @@ datos.clima %>%
   geom_text(aes(label = round(mediana, 1)), vjust = -0.5) +
   scale_fill_manual(values = colores, labels = etiq.cat) +
   scale_x_discrete(labels = etiq.cat) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
   labs(x = "Clasificación anual", y = "Mediana de hectáreas perdidas") +
   theme_minimal() +
   theme(legend.position = "none")
@@ -533,7 +556,7 @@ datos.clima %>%
 
 ```{r}
 #| label: fig-anexo-pert
-#| fig-cap: "Mediana de pérdida arbórea por otras perturbaciones naturales según categoría anual de precipitación (2001–2024). Fuente: elaboración propia con datos de Global Forest Watch y el PMA."
+#| fig-cap: "Mediana de pérdida arbórea por otras perturbaciones naturales según categoría anual de precipitación (2001–2024). Fuente: elaboración propia con datos de Global Nature Watch (Global Nature Watch, s. f.) y el PMA (WFP, s. f.)."
 
 datos.clima %>%
   group_by(categoria.anio) %>%
@@ -542,6 +565,7 @@ datos.clima %>%
   geom_col(width = 0.6) +
   geom_text(aes(label = round(mediana, 1)), vjust = -0.5) +
   scale_fill_manual(values = colores, labels = etiq.cat) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
   scale_x_discrete(labels = etiq.cat) +
   labs(x = "Clasificación anual", y = "Mediana de hectáreas perdidas") +
   theme_minimal() +
