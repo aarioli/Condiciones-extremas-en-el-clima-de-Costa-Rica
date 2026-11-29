@@ -488,7 +488,8 @@ World Food Programme (WFP). (s. f.). *Costa Rica: Rainfall Indicators at Subnati
 
 # Anexos {.unnumbered}
 
-Repositorio del proyecto: https://github.com/aarioli/Condiciones-extremas-en-el-clima-de-Costa-Rica
+Repositorio del proyecto:    
+https://github.com/aarioli/Condiciones-extremas-en-el-clima-de-Costa-Rica.git
 
 ## Anexo A. Resumen estadístico de emisiones por gas (2001–2024) {.unnumbered}
 
