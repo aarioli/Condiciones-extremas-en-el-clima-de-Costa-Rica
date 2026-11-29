@@ -456,6 +456,17 @@ Las series tienen 24 observaciones anuales y un solo año puede cambiar un resul
 
 # Bibliografía {.unnumbered}
 
+```{=typst}
+#set par(
+  first-line-indent: 0cm,
+  hanging-indent: 1.27cm,
+  justify: false,
+  leading: 1.15em,
+  spacing: 1.15em
+)
+```
+
+
 Crippa, M., Guizzardi, D., Pagani, F., Banja, M., Muntean, M., Schaaf, E., Quadrelli, R., Risquez Martin, A., Taghavi-Moharamli, P., Köykkä, J., Grassi, G., Rossi, S., Melo, J., Oom, D., Branco, A., Suárez-Moreno, M., Sedano, F., San-Miguel, J., Manca, G., . . . Pekar, F. (2025). *GHG emissions of all world countries: 2025 report* (EUR 40443). Publications Office of the European Union. https://doi.org/10.2760/9816914
 
 Geocad Estudios Ambientales S.A. (2013). *Desarrollo de escenarios por inestabilidad a laderas para la implementación de restricciones en el uso de la tierra en las áreas de influencia de los deslizamientos de Tapezco y Chitaría, Santa Ana, San José* \[Informe final\]. Comisión Nacional de Prevención de Riesgos y Atención de Emergencias (CNE) en coordinación con la Municipalidad de Santa Ana. https://www.unisdr.org/campaign/resilientcities/uploads/city/attachments/2953-10115.pdf
@@ -483,6 +494,17 @@ Sistema Nacional de Áreas de Conservación. (2022). *Informe anual estadística
 Unidad de Investigación Climática \[CRU\] de la Universidad de East Anglia y Harris, I. C. (2025). *Conjunto de datos climáticos de alta resolución CRU TS v4.09* (1901–2024): Variable TMP (temperatura media diaria) \[Conjunto de datos\]. University of East Anglia Climatic Research Unit. https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.09/cruts.2503051245.v4.09/tmp/
 
 World Food Programme (WFP). (s. f.). *Costa Rica: Rainfall Indicators at Subnational Level [Conjunto de datos]. Humanitarian Data Exchange (HDX).* https://data.humdata.org/dataset/78c8e9e1-8faa-4baf-b4b1-453090915c22/resource/351431b4-61b7-4e66-a635-efe6a0c9dc4a/download/cri-rainfall-subnat-full.csv
+
+```{=typst}
+#set par(
+  first-line-indent: (amount: 1.25cm, all: true),
+  hanging-indent: 0cm,
+  justify: true,
+  leading: 0.65em,
+  spacing: 1.2em
+)
+```
+
 
 {{< pagebreak >}}
 
